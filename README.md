@@ -1,6 +1,6 @@
 # k-language-pos
 
-K1751 · 词性标注 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1751 · 词性标注 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 词典与后缀启发式词性标注器（NUM / VERB / ADV / NOUN / UNK），逐词扫描并保持标注数与词数严格相等。
 
@@ -11,7 +11,7 @@ K1751 · 词性标注 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import language_pos;`：
 
 ```sh
-k add kense-labs/k-language-pos --version "^0.1.0"
+k add kense-labs/k-language-pos --version "^0.1.1"
 k lock
 k audit
 ```
