@@ -1,7 +1,7 @@
 namespace language_pos;
 
 import std;
-import .internal.core;
+import .internal.language_pos_core;
 
 struct PosResult {
     ok:    bool    = false,
@@ -26,7 +26,7 @@ fn tag_words(text: const u8[:], max_tokens: i64) -> PosResult {
         let start = i;
         while i < text.len && text[i] != 32 { i += 1; }
         if i > start {
-            out.tags[out.count] = core::classify_token(text, start, i);
+            out.tags[out.count] = language_pos_core::classify_token(text, start, i);
             out.count += 1;
         }
     }

@@ -1,4 +1,4 @@
-namespace core;
+namespace language_pos_core;
 
 import std;
 
