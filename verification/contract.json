@@ -1,0 +1,8 @@
+{
+  "scope": "词典与后缀启发式词性标注器（NUM / VERB / ADV / NOUN / UNK），逐词扫描并保持标注数与词数严格相等。",
+  "domain": "最大词数限制与数字/副词/动词/符号混合句共 24 组状态。",
+  "mutant": [
+    "    if max_tokens < 1 || max_tokens > 32 {",
+    "    if max_tokens < 1 || max_tokens >= 32 {"
+  ]
+}
