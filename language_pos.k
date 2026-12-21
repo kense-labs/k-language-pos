@@ -10,12 +10,12 @@ struct PosResult {
     tags:  i64[32] = [0; 32], // 1=NUM, 2=ADV, 3=VERB, 4=NOUN
 }
 
-fn pos_diagnostic(rc: i64) -> const u8[:] {
+inline fn pos_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "max_tokens must be in 1..32";
 }
 
-fn tag_words(text: const u8[:], max_tokens: i64) -> PosResult {
+inline fn tag_words(text: const u8[:], max_tokens: i64) -> PosResult {
     if max_tokens < 1 || max_tokens > 32 {
         return PosResult { ok: false, rc: 1, .. };
     }
@@ -26,7 +26,7 @@ fn tag_words(text: const u8[:], max_tokens: i64) -> PosResult {
         let start = i;
         while i < text.len && text[i] != 32 { i += 1; }
         if i > start {
-            out.tags[out.count] = language_pos_core::classify_token(text, start, i);
+            out.tags[out.count & 31] = language_pos_core::classify_token(text, start, i);
             out.count += 1;
         }
     }
